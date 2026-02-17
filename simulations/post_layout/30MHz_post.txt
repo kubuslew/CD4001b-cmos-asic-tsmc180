@@ -1,0 +1,20 @@
+* === 30 MHz test @ CL = 25pF (POST-layout) ===
+.include "tsmc180_t77a_spice.lib"
+
+.param VDD=1.8
+.temp 25
+
+VDDs VDD 0 {VDD}
+VSSs VSS 0 0
+
+Vin1 in1 0 PULSE(0 {VDD} 0 300p 300p 16.665n 33.33n)
+Vin2 in2 0 0
+
+CL out 0 25p
+
+* ===== DUT: NOR2 + BUF (POST-layout) =====
+.include "nor2_postlayout.spice"
+
+.tran 0 200n 0 50p
+
+.end

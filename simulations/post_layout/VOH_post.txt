@@ -1,0 +1,31 @@
+* === IO+ test (sourcing) POST-layout ===
+.include "tsmc180_t77a_spice.lib"
+
+* --- parametry ---
+.param IO=15m
+.param RTEST={0.9*VDD/IO}
+
+* --- sweepy ---
+.step param VDD list 1.62 1.8 1.98
+.step temp list -30 25 125
+
+* --- zasilanie ---
+VDDs VDD 0 {VDD}
+VSSs VSS 0 0
+
+* --- wymuszenie stanu WYSOKIEGO ---
+Vin1 in1 0 0
+Vin2 in2 0 0
+
+* --- obciążenie: bufor źródłuje prąd ---
+Rload out VSS {RTEST}
+
+* =========================================================
+*  NOR2 + BUF (POST-LAYOUT)
+* =========================================================
+.include "nor2_postlayout.spice"
+
+.op
+.meas op VOH  FIND V(out)
+.meas op RVAL PARAM {RTEST}
+.end

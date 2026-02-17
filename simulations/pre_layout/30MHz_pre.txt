@@ -1,0 +1,69 @@
+* === 30 MHz test @ CL = 25pF (PRE-layout) ===
+.include "tsmc180_t77a_spice.lib"
+
+* --- warunki ---
+.param VDD=1.8
+.temp 25
+
+* --- zasilanie ---
+VDDs Vdd 0 {VDD}
+VSSs Vss 0 0
+
+* --- pobudzenie ---
+* 30 MHz -> T = 33.33 ns
+Vin1 in1 0 PULSE(0 {VDD} 0 300p 300p 16.665n 33.33n)
+Vin2 in2 0 0
+
+* --- obciążenie pojemnościowe ---
+CL out 0 25p
+
+* =========================================================
+*  RDZEŃ: NOR2
+* =========================================================
+M1  n1 in1 Vdd Vdd PFET w=0.6u l=0.2u
+M2  n1 in1 Vss Vss NFET w=0.4u l=0.2u
+
+M3  n3 in2 Vdd Vdd PFET w=0.6u l=0.2u
+M4  n3 in2 Vss Vss NFET w=0.4u l=0.2u
+
+M7  n2 n1  Vdd Vdd PFET w=0.6u l=0.2u
+M8  n2 n3  Vdd Vdd PFET w=0.6u l=0.2u
+
+M9  n2 n1  n4  n4  NFET w=2.6u l=0.2u
+M10 n4 n3  Vss Vss NFET w=0.4u l=0.2u
+
+M5  out_core n2 Vdd Vdd PFET w=7u l=0.2u
+M6  out_core n2 Vss Vss NFET w=2u l=0.2u
+
+* =========================================================
+*  BUF4 – bufor 4-stopniowy
+* =========================================================
+
+* --- stopień 1 ---
+M11 nb1 out_core Vdd Vdd PFET w=1.4u l=0.2u
+M12 nb1 out_core Vss Vss NFET w=0.6u l=0.2u
+
+* --- stopień 2 ---
+M13 nb2 nb1 Vdd Vdd PFET w=6.1u l=0.2u
+M14 nb2 nb1 Vss Vss NFET w=2.6u l=0.2u
+
+* --- stopień 3 ---
+M15 nb3 nb2 Vdd Vdd PFET w=7u l=0.2u
+M16 nb3 nb2 Vss Vss NFET w=2u l=0.2u
+
+* --- stopień 4 ---
+M17 out nb3 Vdd Vdd PFET w=130u l=0.2u
+M18 out nb3 Vss Vss NFET w=55u  l=0.2u
+
+.tran 0 200n 0 50p
+
+.end
+
+
+
+
+
+
+
+
+
